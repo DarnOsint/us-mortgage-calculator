@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free US mortgage calculator with PMI, FHA MIP, and VA funding fee estimates. Calculate monthly payments for conventional, FHA, and VA home loans including property tax, insurance, and HOA.">
+  <meta name="keywords" content="mortgage calculator, PMI calculator, FHA loan, VA loan, conventional mortgage, down payment, closing costs, DTI, home loan, monthly payment, amortization">
+  <title>US Mortgage Calculator 2025 | Free Home Loan & PMI Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>US Mortgage Calculator</h1>
+      <p class="subtitle">Free Home Loan & PMI Estimator</p>
+    </header>
+
+    <main>
+      <form id="mortgage-form" autocomplete="off">
+        <div class="form-grid">
+          <!-- Home Price -->
+          <div class="form-group">
+            <label for="home-price">Home Price ($)</label>
+            <input type="number" id="home-price" value="400000" min="0" step="1000" required>
+          </div>
+
+          <!-- Down Payment -->
+          <div class="form-group">
+            <label for="down-payment">Down Payment ($)</label>
+            <input type="number" id="down-payment" value="80000" min="0" step="1000" required>
+            <span class="hint" id="down-payment-pct">20.0%</span>
+          </div>
+
+          <!-- Interest Rate -->
+          <div class="form-group">
+            <label for="interest-rate">Interest Rate (%)</label>
+            <input type="number" id="interest-rate" value="6.5" min="0" max="25" step="0.125" required>
+          </div>
+
+          <!-- Loan Term -->
+          <div class="form-group">
+            <label for="loan-term">Loan Term</label>
+            <select id="loan-term">
+              <option value="30">30 Years</option>
+              <option value="20">20 Years</option>
+              <option value="15">15 Years</option>
+            </select>
+          </div>
+
+          <!-- Loan Type -->
+          <div class="form-group">
+            <label for="loan-type">Loan Type</label>
+            <select id="loan-type">
+              <option value="conventional">Conventional</option>
+              <option value="fha">FHA</option>
+              <option value="va">VA</option>
+            </select>
+          </div>
+
+          <!-- Property Tax -->
+          <div class="form-group">
+            <label for="property-tax">Property Tax ($/year)</label>
+            <input type="number" id="property-tax" value="4800" min="0" step="100">
+          </div>
+
+          <!-- Homeowners Insurance -->
+          <div class="form-group">
+            <label for="insurance">Homeowners Insurance ($/year)</label>
+            <input type="number" id="insurance" value="1800" min="0" step="100">
+          </div>
+
+          <!-- HOA -->
+          <div class="form-group">
+            <label for="hoa">HOA Dues ($/month)</label>
+            <input type="number" id="hoa" value="0" min="0" step="25">
+          </div>
+        </div>
+
+        <button type="submit" id="calc-btn">Calculate</button>
+      </form>
+
+      <!-- Results -->
+      <section id="results" class="results hidden">
+        <h2>Monthly Payment Breakdown</h2>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">Principal & Interest</span>
+            <span class="result-value" id="res-pi">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-pmi-label">PMI</span>
+            <span class="result-value" id="res-pmi">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Property Tax</span>
+            <span class="result-value" id="res-tax">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Insurance</span>
+            <span class="result-value" id="res-insurance">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">HOA</span>
+            <span class="result-value" id="res-hoa">—</span>
+          </div>
+          <div class="result-card total">
+            <span class="result-label">Total Monthly Payment</span>
+            <span class="result-value" id="res-total">—</span>
+          </div>
+        </div>
+
+        <h2>Loan Summary</h2>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">Loan Amount</span>
+            <span class="result-value" id="res-loan-amount">—</span>
+          </div>
+          <div class="result-card" id="upfront-card" style="display:none;">
+            <span class="result-label" id="res-upfront-label">Upfront Fee</span>
+            <span class="result-value" id="res-upfront">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Total Interest Paid</span>
+            <span class="result-value" id="res-total-interest">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Total Cost of Loan</span>
+            <span class="result-value" id="res-total-cost">—</span>
+          </div>
+          <div class="result-card" id="pmi-note-card" style="display:none;">
+            <span class="result-label">PMI Note</span>
+            <span class="result-value small" id="res-pmi-note">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 DarnOsint &middot; <a href="https://github.com/DarnOsint/us-mortgage-calculator" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
